@@ -24,9 +24,14 @@ compared between the two runs.
 |---|---|---|---|---|---|---|
 | "Project A" — real in-house inventory/ERP app (taggit, modeltranslation, auditlog, pgtrigger, 49 data migrations) | 222 / 493 | PostgreSQL 15 | 154–178 s | 17–22 s | **8–9.5×** | identical (22 557 statements) |
 | Project A, `pytest --create-db`, one app | | PostgreSQL 15 | 170 s | 23 s | 7× | |
+| Project A, **reverse**: `migrate <app> zero` for all 22 apps | 222 / 493 | PostgreSQL 15 | 851 s | 39 s | **21×** | identical (15 039 statements) |
 | generated, 400 models | 400 / 818 | SQLite | 313–364 s | 57 s | 5.5–6.4× | identical (11 262) |
 | generated, 120 models | 120 / 223 | SQLite / PostgreSQL | 17–20 s | 4–5 s | 3.5–4.6× | identical |
 | generated corner cases (MTI, proxies, O2O pks, `to_field`, explicit `through`, renames, pk type changes) | 53 / 59 | SQLite / PostgreSQL | 1.5 / 3.0 s | 0.7 / 2.2 s | 2× / 1.4× | identical |
+
+Reverse migrations gain the most: before unapplying, Django recomputes the
+project state for every migration in the plan by cloning and mutating it,
+which repeats the whole re-rendering cost on top of the forward pass.
 
 What remains is mostly the database executing DDL and the class renders Django
 still needs (including a full re-render before every `RunPython`, same as
