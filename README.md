@@ -37,6 +37,11 @@ What remains is mostly the database executing DDL and the class renders Django
 still needs (including a full re-render before every `RunPython`, same as
 stock). Scripts and generators are in [`benchmarks/`](benchmarks/).
 
+Django's own test suite passes with fastmig installed: the `migrations` and
+`schema` suites (1 033 tests) on both SQLite and PostgreSQL, plus 1 435 tests
+from related labels (`migrate_signals`, `contenttypes_tests`, `auth_tests`,
+`proxy_models`, `model_inheritance`, `swappable_models`, `backends`, …).
+
 ## Why `migrate` is slow
 
 The schema editor works on rendered model classes. After every operation
@@ -74,8 +79,6 @@ fastmig:
 * keeps Django's `from_state` contract (#24225, #24573).
 
 The plan is computed from `ModelState` objects, never from rendered classes.
-Django's own `migrations` + `schema` suites (1 033 tests) pass with fastmig
-installed on SQLite and PostgreSQL, plus 1 435 tests from related labels.
 
 ## What it patches
 
