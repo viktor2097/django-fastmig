@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+        django: ["4.2", "5.2", "6.0"]
+        exclude:
+          - { python: "3.10", django: "6.0" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - run: pip install "django~=${{ matrix.django }}.0" -e .
+      - run: python -m unittest discover -s tests -v

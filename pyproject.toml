@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-fastmig"
+version = "0.1.0"
+description = "Experimental drop-in add-on that makes Django `migrate` several times faster on large projects without changing the SQL it executes"
+readme = "README.md"
+license = { text = "BSD-3-Clause" }
+authors = [{ name = "Viktor Johansson" }]
+requires-python = ">=3.10"
+dependencies = ["django>=4.2"]
+keywords = ["django", "migrations", "performance"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: Django",
+  "Framework :: Django :: 4.2",
+  "Framework :: Django :: 5.0",
+  "Framework :: Django :: 5.1",
+  "Framework :: Django :: 5.2",
+  "Framework :: Django :: 6.0",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: BSD License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Database",
+]
+
+[project.urls]
+Homepage = "https://github.com/viktor2097/django-fastmig"
+Issues = "https://github.com/viktor2097/django-fastmig/issues"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["fastmig*"]

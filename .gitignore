@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+*.sqlite3
+django-src/
+benchmarks/demo/
+benchmarks/nasty/
+benchmarks/big/
+.DS_Store
