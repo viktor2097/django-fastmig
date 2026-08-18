@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-fastmig"
-version = "0.1.0"
+version = "0.1.1"
 description = "Experimental drop-in add-on that makes Django `migrate` several times faster on large projects without changing the SQL it executes"
 readme = "README.md"
 license = { text = "BSD-3-Clause" }

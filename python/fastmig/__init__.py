@@ -30,7 +30,7 @@ from functools import cached_property as _fcached
 from ._graph import RelationGraph
 
 __all__ = ["install", "uninstall", "RelationGraph", "installed", "stats", "__version__"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 _installed = False
 _originals: dict = {}
